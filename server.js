@@ -11,6 +11,9 @@ import protect from './middleware/authMiddleware.js';
 
 import authRoute from './route/authRoute.js';
 import quotationRoute from './route/quotationRoute.js';
+import paysheetRoute from './route/paysheetRoute.js'
+import companyRoute from './route/companyRoute.js'
+import invoiceRoute from './route/invoiceRoute.js'
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -40,6 +43,10 @@ app.use(express.urlencoded({extended:true}));
 
 app.use('/api/v1/auth', authRoute);
 app.use('/api/v1/quotation', quotationRoute);
+app.use('/api/v1/paysheet', paysheetRoute)
+app.use('/api/v1/invoice', invoiceRoute)
+app.use('/api/v1/company', companyRoute)
+
 app.get('/api/v1/check-internet',protect, (req, res)=>{
     return res.status(200).json({msg:"internet is working"})
 })
